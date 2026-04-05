@@ -1,0 +1,14 @@
+{
+  "name": "cod-gaming-hub",
+  "version": "1.0.0",
+  "description": "Call of Duty Gaming Hub — Full Stack",
+  "scripts": {
+    "dev": "concurrently \"npm run client\" \"npm run server\"",
+    "client": "npm run dev --prefix client",
+    "server": "node server/index.js",
+    "install-all": "npm install && npm install --prefix client && npm install --prefix server"
+  },
+  "dependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

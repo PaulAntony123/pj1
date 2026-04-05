@@ -1,0 +1,245 @@
+.season-banner {
+  position: relative;
+  min-height: 55vh;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.season-banner-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(255,107,0,0.1) 0%, transparent 60%),
+    linear-gradient(135deg, #0a0a0e 0%, #0e0e14 50%, #0a0a0e 100%);
+}
+
+.season-banner-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, var(--cod-black) 0%, transparent 60%);
+}
+
+.season-banner-content {
+  position: relative;
+  z-index: 1;
+  padding: 80px 0 60px;
+}
+
+.season-number {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  color: var(--cod-orange);
+  margin-bottom: 12px;
+  text-transform: uppercase;
+}
+
+.season-number-divider {
+  display: block;
+  width: 40px;
+  height: 1px;
+  background: var(--cod-orange);
+  opacity: 0.5;
+}
+
+.season-title {
+  font-size: clamp(4rem, 10vw, 9rem);
+  line-height: 0.88;
+  letter-spacing: 0.05em;
+  margin-bottom: 16px;
+  background: linear-gradient(135deg, var(--cod-white) 40%, var(--cod-orange) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.season-tagline {
+  font-size: 1.1rem;
+  color: var(--cod-gray);
+  font-style: italic;
+  margin-bottom: 24px;
+}
+
+.season-dates {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: var(--cod-white);
+}
+
+.season-dates-arrow { color: var(--cod-dim); }
+
+/* Season Stats */
+.season-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.season-stat-card {
+  text-align: center;
+  padding: 28px 16px;
+}
+
+.season-stat-icon {
+  font-size: 1.5rem;
+  margin-bottom: 8px;
+}
+
+.season-stat-value {
+  font-size: 2rem;
+  color: var(--cod-white);
+  margin-bottom: 6px;
+}
+
+.season-stat-label {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--cod-gray);
+}
+
+/* Battle Pass */
+.bp-header-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 24px 0 20px;
+}
+
+.bp-progress-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+
+.bp-percent {
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.bp-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+
+.bp-item {
+  position: relative;
+  background: var(--cod-panel);
+  border: 1px solid var(--cod-border-dim);
+  border-radius: var(--border-radius);
+  padding: 16px 12px;
+  text-align: center;
+  transition: all var(--transition-base);
+}
+
+.bp-item.unlocked {
+  border-color: color-mix(in srgb, var(--rarity-color) 30%, transparent);
+  background: color-mix(in srgb, var(--rarity-color) 6%, var(--cod-panel));
+}
+
+.bp-item.current {
+  border-color: var(--cod-orange);
+  box-shadow: 0 0 20px rgba(255,107,0,0.25);
+}
+
+.bp-item.locked { opacity: 0.5; }
+
+.bp-tier {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: var(--cod-dim);
+  margin-bottom: 8px;
+}
+
+.bp-icon {
+  font-size: 1.5rem;
+  margin-bottom: 8px;
+}
+
+.bp-name {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--cod-white);
+  line-height: 1.3;
+  margin-bottom: 4px;
+}
+
+.bp-type {
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: var(--rarity-color, var(--cod-dim));
+}
+
+.bp-lock {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  font-size: 0.7rem;
+}
+
+/* Events */
+.events-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.event-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 24px;
+  border-left: 3px solid var(--event-color, var(--cod-orange));
+  transition: all var(--transition-base);
+}
+
+.event-card:hover {
+  background: color-mix(in srgb, var(--event-color) 5%, var(--cod-panel));
+}
+
+.event-icon {
+  font-size: 1.8rem;
+  flex-shrink: 0;
+}
+
+.event-info { flex: 1; }
+
+.event-name {
+  font-size: 1.3rem;
+  letter-spacing: 0.06em;
+  color: var(--cod-white);
+  margin-bottom: 4px;
+}
+
+.event-end {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 900px) {
+  .season-stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .bp-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .season-stats-grid { grid-template-columns: 1fr 1fr; }
+  .bp-grid { grid-template-columns: repeat(2, 1fr); }
+}

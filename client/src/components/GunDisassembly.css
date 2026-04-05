@@ -1,0 +1,159 @@
+.gun-section-wrapper {
+  position: relative;
+  z-index: 1;
+}
+
+.gun-section {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, var(--cod-black) 0%, #0a0a0e 50%, var(--cod-black) 100%);
+  padding: 60px 20px;
+  overflow: hidden;
+  position: relative;
+}
+
+.gun-bg-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 600px;
+  height: 300px;
+  background: radial-gradient(ellipse, rgba(255,107,0,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.gun-header {
+  text-align: center;
+  margin-bottom: 40px;
+  z-index: 1;
+}
+
+.gun-header .section-label {
+  justify-content: center;
+}
+
+.gun-section-title {
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  margin-bottom: 8px;
+}
+
+.gun-section-sub {
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  color: var(--cod-dim);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+/* Gun Stage */
+.gun-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+  width: 100%;
+  max-width: 800px;
+}
+
+.gun-assembled-glow {
+  position: absolute;
+  inset: -40px;
+  background: radial-gradient(ellipse, rgba(255,107,0,0.12) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+  transform: scale(0.8);
+}
+
+.gun-svg {
+  width: 100%;
+  max-width: 700px;
+  height: auto;
+  filter: drop-shadow(0 4px 20px rgba(0,0,0,0.8));
+}
+
+/* Gun parts — transitions controlled by GSAP */
+.gun-part {
+  transform-origin: center;
+  will-change: transform, opacity;
+}
+
+/* Label */
+.gun-label {
+  position: absolute;
+  bottom: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  opacity: 0;
+  transform: translateX(-50%) translateY(10px);
+  transition: all 0.5s ease;
+}
+
+.gun-label-name {
+  display: block;
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--cod-orange);
+  font-family: var(--font-display);
+}
+
+.gun-label-type {
+  display: block;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  color: var(--cod-gray);
+  font-weight: 600;
+}
+
+/* Ready text */
+.gun-ready-text {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%) translateX(20px);
+  font-size: 1.2rem;
+  letter-spacing: 0.2em;
+  color: var(--cod-green);
+  text-shadow: 0 0 20px rgba(0,184,148,0.6);
+  opacity: 0;
+  writing-mode: vertical-rl;
+}
+
+/* Specs bar */
+.gun-specs {
+  display: flex;
+  gap: 32px;
+  margin-top: 60px;
+  flex-wrap: wrap;
+  justify-content: center;
+  z-index: 1;
+}
+
+.gun-spec {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.gun-spec-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: var(--cod-gray);
+  min-width: 54px;
+}
+
+.gun-spec-val {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--cod-orange);
+  min-width: 28px;
+  text-align: right;
+}

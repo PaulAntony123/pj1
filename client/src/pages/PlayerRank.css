@@ -1,0 +1,235 @@
+.rank-header-banner {
+  position: relative;
+  background: linear-gradient(135deg, rgba(201,168,76,0.04) 0%, var(--cod-dark) 100%);
+  border-bottom: 1px solid rgba(201,168,76,0.15);
+  padding: 60px 0;
+  overflow: hidden;
+}
+
+.rank-banner-particles {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 60% at 50% 50%, rgba(255,107,0,0.05) 0%, transparent 70%);
+}
+
+.rank-hero {
+  display: flex;
+  align-items: center;
+  gap: 60px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Rank emblem */
+.rank-emblem-wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.rank-emblem {
+  width: 160px;
+  height: 160px;
+  background: var(--cod-panel);
+  border: 2px solid var(--rank-color, var(--cod-orange));
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  box-shadow: 0 0 30px color-mix(in srgb, var(--rank-color, var(--cod-orange)) 40%, transparent);
+  position: relative;
+  z-index: 1;
+}
+
+.rank-emblem-icon {
+  font-size: 2.5rem;
+  color: var(--rank-color, var(--cod-orange));
+}
+
+.rank-emblem-name {
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  color: var(--rank-color, var(--cod-orange));
+}
+
+.rank-emblem-rating {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--cod-gray);
+}
+
+.rank-emblem-aura {
+  position: absolute;
+  inset: -30px;
+  border-radius: 50%;
+  animation: pulse-glow 3s ease infinite;
+}
+
+/* Hero info */
+.rank-hero-info { flex: 1; }
+
+.rank-hero-title {
+  font-size: clamp(3rem, 8vw, 7rem);
+  line-height: 0.9;
+  margin: 8px 0 12px;
+  letter-spacing: 0.04em;
+}
+
+.rank-hero-sub {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: var(--cod-gray);
+  margin-bottom: 24px;
+  text-transform: uppercase;
+}
+
+.rank-progress-section { max-width: 480px; }
+
+.rank-progress-header,
+.rank-progress-footer {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.rank-progress-header { color: var(--cod-gray); margin-bottom: 8px; }
+.rank-progress-footer { color: var(--cod-dim); margin-top: 6px; }
+
+/* Rank Ladder */
+.rank-ladder {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 24px;
+}
+
+.rank-ladder-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 20px;
+  background: var(--cod-panel);
+  border: 1px solid var(--cod-border-dim);
+  border-radius: var(--border-radius);
+  transition: all var(--transition-fast);
+}
+
+.rank-ladder-item.active {
+  border-color: var(--rank-color);
+  background: color-mix(in srgb, var(--rank-color) 10%, var(--cod-panel));
+  box-shadow: 0 0 20px color-mix(in srgb, var(--rank-color) 20%, transparent);
+}
+
+.rank-ladder-icon {
+  font-size: 1.4rem;
+  width: 32px;
+  text-align: center;
+}
+
+.rank-ladder-name {
+  font-size: 1.1rem;
+  letter-spacing: 0.1em;
+  min-width: 120px;
+}
+
+.rank-ladder-range {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  flex: 1;
+}
+
+.rank-ladder-you { font-size: 0.65rem; }
+
+/* Charts */
+.rank-charts-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 48px;
+}
+
+.rank-chart-card { padding: 24px; }
+
+.rank-chart-title {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--cod-orange);
+  margin-bottom: 16px;
+}
+
+/* Leaderboard */
+.leaderboard-table {
+  padding: 0;
+  margin-top: 24px;
+  overflow: hidden;
+}
+
+.leaderboard-header {
+  display: grid;
+  grid-template-columns: 48px 1fr 80px 80px 100px 80px;
+  gap: 16px;
+  padding: 12px 24px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--cod-dim);
+  border-bottom: 1px solid var(--cod-border-dim);
+}
+
+.leaderboard-row {
+  display: grid;
+  grid-template-columns: 48px 1fr 80px 80px 100px 80px;
+  gap: 16px;
+  align-items: center;
+  padding: 14px 24px;
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+  transition: background var(--transition-fast);
+}
+
+.leaderboard-row:hover {
+  background: rgba(255,255,255,0.02);
+}
+
+.leaderboard-row.is-me {
+  background: rgba(255,107,0,0.06);
+  border-left: 3px solid var(--cod-orange);
+}
+
+.leaderboard-rank { font-size: 1.2rem; }
+.leaderboard-rank.top-3 { font-size: 1.5rem; }
+
+.leaderboard-username {
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--cod-white);
+}
+
+.leaderboard-kd,
+.leaderboard-wins { font-size: 0.85rem; font-weight: 600; }
+
+.leaderboard-rating { font-size: 1.1rem; color: var(--cod-white); }
+
+.leaderboard-change { font-size: 0.8rem; font-weight: 700; }
+
+@media (max-width: 900px) {
+  .rank-hero { flex-direction: column; text-align: center; }
+  .rank-progress-section { width: 100%; }
+  .rank-charts-row { grid-template-columns: 1fr; }
+  .leaderboard-header,
+  .leaderboard-row { grid-template-columns: 40px 1fr 60px 80px; }
+  .leaderboard-header span:nth-child(5),
+  .leaderboard-header span:nth-child(6),
+  .leaderboard-row span:nth-child(5),
+  .leaderboard-row span:nth-child(6) { display: none; }
+}
